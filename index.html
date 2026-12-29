@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青い火花 ― 朗読帖</title>
+<meta name="description" content="鉄と鉄をつなぐ、青白い火花。口数の少ない父の、働きつづけた後半生の物語。">
+<meta property="og:type" content="book">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="家族の物語　朗読帖">
+<meta property="og:title" content="青い火花｜家族の物語 第四巻">
+<meta property="og:description" content="鉄と鉄をつなぐ、青白い火花。口数の少ない父の、働きつづけた後半生の物語。">
+<meta property="og:url" content="https://yoshi0213saku-spec.github.io/roudoku_aoi_hibana/">
+<meta property="og:image" content="https://yoshi0213saku-spec.github.io/roudoku_aoi_hibana/images/ogp.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yoshi0213saku-spec.github.io/roudoku_aoi_hibana/images/ogp.jpg">
+<style>
+  :root{
+    --bg:#101826; --bg2:#152033; --ink:#f1ebdc; --sub:#a9b5c4;
+    --gold:#e2b765; --line:#2b3b54; --card:#18233a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg,#17233a,#0b111b);
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","MS PMincho",serif;
+    line-height:1.9; -webkit-text-size-adjust:100%; min-height:100vh;
+  }
+  .wrap{max-width:680px; margin:0 auto; padding:18px 18px 170px}
+  .back{
+    display:inline-block; font-size:16px; color:var(--ink); text-decoration:none;
+    border:1px solid var(--line); border-radius:30px; padding:8px 20px; background:rgba(0,0,0,.35);
+  }
+  /* 本の表紙 */
+  .book{position:relative; width:min(66vw,320px); aspect-ratio:15/21; margin:26px auto 8px}
+  .book .edge{position:absolute; top:2%; left:-3.5%; width:5%; height:96%;
+    background:repeating-linear-gradient(90deg,#d8cfbd 0 1px,#a99f8c 1px 2px); border-radius:3px 0 0 3px;
+    box-shadow:-2px 4px 10px rgba(0,0,0,.5)}
+  .book .cover{position:absolute; inset:0; border-radius:6px 3px 3px 6px; overflow:hidden;
+    box-shadow:0 14px 30px rgba(0,0,0,.6), 0 2px 4px rgba(0,0,0,.6)}
+  .book .cover img{position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover}
+  .book .spine{position:absolute; top:0; bottom:0; left:0; width:7%;
+    background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.18) 45%,rgba(0,0,0,.25))}
+  .book .vt{position:absolute; top:7%; right:12%; writing-mode:vertical-rl; color:#f3ead6;
+    font-size:min(10.5vw,52px); letter-spacing:.12em; line-height:1; text-shadow:0 2px 6px rgba(0,0,0,.45)}
+  .book .vsub{position:absolute; top:8.5%; right:30%; writing-mode:vertical-rl; color:#e3d6c0;
+    font-size:min(3.6vw,17px); letter-spacing:.32em; padding-right:.6em; border-right:1px solid rgba(243,234,214,.55);
+    line-height:1}
+  .book .author{position:absolute; left:12%; bottom:6%; color:#f3ead6; font-weight:700;
+    font-size:min(4.6vw,22px); letter-spacing:.2em; text-shadow:0 2px 6px rgba(0,0,0,.6)}
+  .book .author span{margin-right:1.2em}
+  .series{text-align:center; color:var(--gold); font-weight:700; letter-spacing:.3em; margin-top:26px; font-size:17px}
+  h1{text-align:center; font-size:min(7vw,32px); margin:4px 0 0; letter-spacing:.08em; font-weight:700; white-space:nowrap}
+  .subtitle{text-align:center; color:var(--sub); font-size:17px; letter-spacing:.08em}
+  .desc{font-size:17px; margin:18px 0 22px; line-height:2}
+  .playall{
+    display:block; width:100%; margin:0 0 24px; padding:16px; font-size:18px; font-family:inherit; font-weight:700;
+    background:linear-gradient(180deg,#e2b264,#c98d3e); color:#2a1d10; border:none; border-radius:40px; letter-spacing:.12em;
+    box-shadow:0 4px 14px rgba(0,0,0,.4);
+  }
+  .list{list-style:none; margin:0 0 26px; padding:0}
+  .list li{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    margin-bottom:10px; padding:12px 14px; display:flex; align-items:center; gap:12px; cursor:pointer;
+  }
+  .list li.now{border-color:var(--gold)}
+  .list .no{font-size:14px; color:var(--gold); min-width:56px}
+  .list .ttl{flex:1; font-size:17px}
+  .list .mark{font-size:13px; color:var(--gold); visibility:hidden}
+  .list li.now .mark{visibility:visible}
+  article{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 20px; margin-bottom:20px; scroll-margin-top:12px; overflow:hidden}
+  .epimg{display:block; width:calc(100% + 40px); margin:-22px -20px 16px; aspect-ratio:16/10; object-fit:cover}
+  article h2{font-size:20px; margin:0 0 4px; font-weight:600}
+  article .era{font-size:14px; color:var(--sub); margin-bottom:12px}
+  article p{margin:0 0 1em; font-size:17px; text-indent:1em; line-height:2.2}
+  article p.q{text-indent:0}
+  article rt{font-size:.55em; color:var(--sub)}
+  article.now{border-color:var(--gold)}
+  .readbtn{
+    font-family:inherit; font-size:15px; padding:6px 16px; border-radius:18px;
+    border:1px solid var(--gold); background:transparent; color:var(--gold); margin-bottom:12px;
+  }
+  footer{font-size:13px; color:var(--sub); text-align:center; margin-top:28px; line-height:1.9}
+  footer .back{margin-top:16px}
+  .player{
+    position:fixed; left:0; right:0; bottom:0; background:rgba(12,18,30,.96);
+    border-top:1px solid var(--line); padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .player .in{max-width:680px; margin:0 auto}
+  .player .now-ttl{font-size:14px; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink)}
+  .player .ctrl{display:flex; align-items:center; gap:10px}
+  .player button{
+    font-family:inherit; font-size:18px; width:46px; height:40px; border-radius:8px;
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+  }
+  .player button.main{background:var(--gold); color:#1b1608; border:none; width:58px}
+  .player input[type=range]{flex:1; accent-color:var(--gold)}
+  .player .time{font-size:12px; color:var(--sub); min-width:76px; text-align:right}
+  .player .msg{font-size:12px; color:var(--gold); min-height:1em}
+
+  .player .head{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+  .player .head .now-ttl{flex:1; min-width:0; margin-bottom:0}
+  .player button.sm{width:auto; height:32px; padding:0 10px; font-size:13px; white-space:nowrap}
+  .player button.sm[aria-pressed="true"]{border-color:var(--gold); color:var(--gold)}
+
+  article p{transition:background-color .6s}
+  article p.cur{background:rgba(226,183,101,.10); border-radius:6px; box-shadow:0 0 0 6px rgba(226,183,101,.10)}
+
+  .book .author{left:9%; bottom:6%; writing-mode:vertical-rl; line-height:1}
+  .book .author span{margin:0 0 .8em}
+  .book .cover{background:linear-gradient(180deg,#14264a,#1d3a63 60%,#0c1626)}
+  /* 背：表紙の右側に、背の丸みの影（右綴じ） */
+  .book .cover{border-radius:3px 6px 6px 3px}
+  .book .cover::after{content:""; position:absolute; top:0; bottom:0; right:0; width:7%; z-index:1; pointer-events:none;
+    background:linear-gradient(270deg,rgba(0,0,0,.45),rgba(255,255,255,.18) 55%,rgba(0,0,0,.25))}
+
+  /* 目次：紙色の一枚にして、本文と分ける */
+  .toc{background:linear-gradient(180deg,#f4ecd9,#e9dec4); color:#2b2417; border-radius:8px; padding:20px 18px 16px; margin:0 0 52px; box-shadow:0 8px 22px rgba(0,0,0,.45)}
+  .toc-h{text-align:center; font-size:20px; font-weight:700; letter-spacing:.2em; padding-bottom:10px; border-bottom:3px double #a08a5c}
+  .toc-n{text-align:center; font-size:13px; color:#6b5c3d; margin-top:12px}
+  .toc .list{margin:0}
+  .toc .list li{background:none; border:none; border-bottom:1px dotted #a08a5c; border-radius:0; margin:0; padding:13px 4px; gap:14px}
+  .toc .list li.now{background:rgba(160,120,40,.18)}
+  .toc .list .no{flex:none; min-width:74px; text-align:center; font-size:13px; line-height:1; font-weight:700; color:#f7efdc; background:#28406b; border-radius:4px; padding:7px 4px}
+  .toc .list .ttl{font-size:18px; font-weight:700; line-height:1.5}
+  .toc .list .mark{visibility:visible; flex:none; color:#8a5a12; font-size:13px; font-weight:700}
+  .toc .list .mark::after{content:"▶"}
+  .toc .list li.now .mark::after{content:"♪ この話"}
+  /* 各話の見出し：番号と題名を二段に分ける */
+  article h2{text-align:center; padding:6px 0 16px; margin:0 0 16px; border-bottom:1px solid var(--line)}
+  article h2 .hno{display:block; font-size:14px; color:var(--gold); letter-spacing:.3em; margin-bottom:2px}
+  article h2 .httl{display:block; font-size:24px; font-weight:700; letter-spacing:.08em}
+  article .readbtn{display:block; margin:0 auto 22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../roudoku_riaru_hondana/">‹ 本棚にもどす</a>
+
+  <div class="book" aria-label="青い火花の表紙">
+    <div class="edge"></div>
+    <div class="cover">
+      <div class="vt">青い火花</div><div class="author"><span>作</span>中島義健</div>
+      <img src="images/cover.png" alt="青い火花の表紙" onerror="this.remove()">
+    </div>
+  </div>
+
+  <div class="series">家族の物語　第四巻</div>
+  <h1>青い火花</h1>
+  <div class="subtitle">「はじめに」と全五話</div>
+
+  <p class="desc">南の島から帰った正則は、村の農協で働き、五十五で小さな鉄工所を建てました。トマトの苗、横浜港の見送り、夜の仕事場の青い火花。口数の少ない父の背中を、息子の目で描いた物語です。</p>
+
+  <button class="playall" id="playall">▶ 本をひらいて　読む・聞く</button>
+
+  <nav class="toc" aria-label="目次">
+    <div class="toc-h">目　次</div>
+    <ul class="list" id="list"></ul>
+    <div class="toc-n">聞きたい話を押すと、そこから始まります</div>
+  </nav>
+
+  <div id="texts"></div>
+
+  <footer>
+    もとの本　『春秋の記　中島正則・ミネ子自伝』<br>
+    この物語は、この本と作者の思い出をもとに、<br>
+    想像をまじえて綴った創作です。<br>
+    <a class="back" href="../roudoku_riaru_hondana/">‹ 本棚にもどす</a>
+  </footer>
+</div>
+
+<div class="player">
+  <div class="in">
+    <div class="head">
+      <div class="now-ttl" id="nowttl">「本をひらいて　読む・聞く」で続けて聞けます</div>
+      <button class="sm" id="sleep" aria-label="おやすみタイマー" aria-pressed="false">☾ タイマー</button>
+      <button class="sm" id="cont" aria-label="続けて再生" aria-pressed="true">連続</button>
+    </div>
+    <div class="ctrl">
+      <button id="prev" aria-label="前の話">⏮</button>
+      <button id="play" class="main" aria-label="再生">▶</button>
+      <button id="next" aria-label="次の話">⏭</button>
+      <input type="range" id="seek" min="0" max="100" value="0" step="0.1">
+      <span class="time" id="time">0:00 / 0:00</span>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+let EPISODES = [{"no": "はじめに", "title": "父の背中", "era": "", "audio": "audio/00_hajimeni.mp3", "html": "<p>青い火花。</p><p>暗い山道を、馬の青を迎えに行った男の子。姉に待たれて、南の島から帰ってきた青年。第一巻と第二巻の<ruby>正則<rt>まさのり</rt></ruby>は、わたしの父です。</p><p>父は、口数の少ない人でした。よく働き、よく学ぶ人でした。</p><p>夜の仕事場で、父が鉄と鉄をつなぐとき、青白い火花が散りました。その光が、わたしの知っている父の姿です。</p><p>父と母の歩みをまとめた『<ruby>春秋<rt>しゅんじゅう</rt></ruby>の記』と、わたしの思い出をもとに、想像をまじえて綴りました。</p><p>どうぞ、お聞きください。</p>"}, {"no": "第一話", "title": "農協の人", "era": "", "audio": "audio/01_dai1wa.mp3", "html": "<p>昭和二十五年の春、父は、村の農協に勤めることになった。三十三である。その冬に生まれたわたしは、まだ母の背中にいた。</p><p>村に、はじめてできた勤め口だった。だが、農協にも、まだ何もない。</p><p>父は、むかし奉公していた<ruby>小海<rt>こうみ</rt></ruby>の<ruby>嶋屋<rt>しまや</rt></ruby>をたずねた。つらくて、川で顔を洗った、あの店である。</p><p class=\"q\">「商売の種を、貸していただけませんか」</p><p>父は、頭を下げた。借りてきた麦や米を、機械でひいて売る。それが、はじまりだった。</p><p>二年たって、父は長野へ行かされた。善光寺の<ruby>宿坊<rt>しゅくぼう</rt></ruby>に、ひと月泊まりこんで勉強するのである。</p><p>高等科に、ふた月しか通えなかった父だった。ノートのすみまで、字をびっしりと書いて帰ってきた。</p><p class=\"q\">「お父さん、学校へ行ってきたの」</p><p class=\"q\">「ああ。学校は、いいもんだ」</p><p>めったに笑わない父が、少し笑った。</p><p>やがて、農協にオート三輪が来た。ばたばたと音をたてて、荷物を積んだ父が坂を上がってくる。子どもたちは、歓声をあげて追いかけた。</p><p>機械の具合が悪くなると、父はすぐに、ふたをあけた。どこが悪いのか、耳をよせて、じっと聞いている。</p><p class=\"q\">「なおるの」</p><p class=\"q\">「わけがあって、止まるんだ。わけがわかれば、なおる」</p><p>父の指は、いつも油で黒かった。その手で、わたしの頭をなでることは、あまりなかった。</p><p>けれど、なおった機械が、ぶるんと動きだす。すると父は、ちらりとこちらを見る。</p><p>どうだ、と言っているようだった。</p>"}, {"no": "第二話", "title": "トマトの苗", "era": "", "audio": "audio/02_dai2wa.mp3", "html": "<p class=\"q\">「この村で、何を作れば、暮らしていけるか」</p><p>そのころの父は、いつもそればかり考えていた。</p><p>米は、わずかしかとれない。炭も、だんだん売れなくなる。父は、新しい作物の種を手に入れては、家の畑で試した。さつまいも、セロリ、パセリ、きゅうり。<ruby>鶏<rt>にわとり</rt></ruby>もたくさん飼った。</p><p>試すのは父である。だが、世話をするのは母だった。</p><p class=\"q\">「おとうさん、今度は何です」</p><p class=\"q\">「トマトだ。いけるかもしれん」</p><p>母は、ため息をひとつついて、<ruby>鍬<rt>くわ</rt></ruby>を取った。</p><p>昭和三十七年。父は、村の若い人たちに声をかけた。</p><p class=\"q\">「赤いトマトを、町へ出してみないか」</p><p>若者たちは、夜の集まりで、父の話を聞いた。苗の育て方、植える<ruby>間<rt>あいだ</rt></ruby>、出荷のしかた。父は、黒板に、下手な絵をかいた。</p><p>春、苗が育った。みんなで畑にならんで植えた。初めての夏、うすい青だった実が、朝ごとに赤くなってゆく。箱につめたトマトが、トラックで運ばれていった。</p><p>わたしが中学生のころ、父は二度ばかり、わたしを東京へ連れていってくれた。<ruby>晴海<rt>はるみ</rt></ruby>の、大きな見本市である。</p><p>見たこともない機械が、ずらりとならんでいた。父は、ひとつひとつの前で立ち止まり、小さな手帳に書きつけた。お昼も忘れている。</p><p class=\"q\">「お父さん、お腹がすいたよ」</p><p class=\"q\">「うん。もう一つ、見てからだ」</p><p>人ごみの中で、父の背中を見失わないように、わたしは走った。</p><p>まっすぐ前だけを見て行く人だった。</p><p>むかし、わたしの祖父も、そういう歩き方をしたという。</p>"}, {"no": "第三話", "title": "横浜の港", "era": "", "audio": "audio/03_dai3wa.mp3", "html": "<p class=\"q\">「ブラジルへ、行きたい」</p><p>高校を出たわたしが言うと、母は<ruby>箸<rt>はし</rt></ruby>を止めた。父は、しばらく黙っていた。</p><p class=\"q\">「何年だ」</p><p class=\"q\">「四年」</p><p class=\"q\">「そうか」</p><p>父が言ったのは、それだけだった。反対するとも、行けとも言わない。</p><p>父も、二十三のとき、海を渡った人である。その海の先で戦争にあい、長いあいだ、帰れなかった。</p><p>昭和四十三年、九月二日。横浜の港に、家族がみんなで見送りに来てくれた。</p><p>大きな船だった。岸と船のあいだに、色とりどりの紙テープが、何百も渡されていた。</p><p class=\"q\">「体に、気をつけるだよ」</p><p>母は、何度もそればかり言った。妹たちは泣いていた。</p><p>父は、少し離れて立っていた。帽子をかぶり、口をむすんでいる。</p><p><ruby>銅鑼<rt>どら</rt></ruby>が鳴った。船が、ゆっくりと岸をはなれる。</p><p>テープがのびて、ぴんと張って、一本、また一本と切れていった。</p><p>母が、手をふっている。小さな体で、のびあがってふっている。</p><p>そのとき、父が帽子を取った。</p><p>高く上げるでもなく、胸の前で、じっと持っていた。船が遠くなっても、父は、そのまま動かなかった。</p><p>あとで、母から聞いた。帰りの汽車で、父は一度だけ、口をきいたという。</p><p class=\"q\">「あいつは、帰ってこられる海だ」</p><p>それから、窓の外を見ていたそうである。</p><p>父の海には、帰ってこられなかった人が、たくさんいた。</p>"}, {"no": "第四話", "title": "日影の鉄工所", "era": "", "audio": "audio/04_dai4wa.mp3", "html": "<p>四年たって、わたしは日本へ帰ってきた。昭和四十七年、三月十三日である。</p><p>村へ着いて、おどろいた。</p><p>家が、ない。</p><p>生まれ育った<ruby>茅葺<rt>かやぶ</rt></ruby>き屋根の家は、なくなっていた。そのあとに、新しい家の柱が立っている。父と母は、物置で暮らしていた。</p><p class=\"q\">「おかえり。せまいけど、まあ、入りな」</p><p>母が笑った。</p><p>父は五十五。二十二年勤めた農協を、やめたところだった。ふつうなら、ひと休みする年である。</p><p>ところが父は、<ruby>日影<rt>ひかげ</rt></ruby>に、小さな鉄工所を建てた。</p><p class=\"q\">「これからは、鉄骨の建物の時代になる」</p><p>若い日に、東京の夜学で習った溶接である。ラバウルの島で、仲間と工夫した溶接である。父は、ずっとこれがやりたかったのだ。</p><p>面をかぶり、しゃがみこむ。ぱっと、青白い火花が散る。鉄と鉄が、とけあって、ひとつになる。</p><p>母も、鉄工所に入った。穴をあけ、ペンキを塗り、現場へも行った。</p><p class=\"q\">「おとうさん、ここ、ずれてるよ」</p><p class=\"q\">「うるさい。いま直す」</p><p>二人の声が、機械の音にまじって聞こえた。</p><p>夜になると、父は机に向かった。五十に近くなってから、建築士の勉強を続けていたのだ。老眼鏡をかけ、小さな字を、指でたどっている。</p><p class=\"q\">「まだ、起きてるだかい」</p><p class=\"q\">「もう一つ、読んでからだ」</p><p>五月、新しい家ができた。祝いに、五十人もの人が来てくれた。</p><p>父は、柱を一本、そっと手でたたいた。いい音がした。</p><p>どうだ、と、その顔が言っていた。</p>"}, {"no": "第五話", "title": "ラバウルの空", "era": "", "audio": "audio/05_dai5wa.mp3", "html": "<p>昭和五十七年の三月、まだ寒い晩である。</p><p>父は、仕事から帰って、風呂に入った。さっぱりした顔で、好きな酒をつごうとした。</p><p>そのまま、倒れた。</p><p>四日のち、父は、息を引きとった。六十五だった。言葉は、何も残さなかった。</p><p>その日は、三月十三日。十年前に、わたしがブラジルから帰ってきた日と、同じ日だった。</p><p>父には、その夏、行くはずのところがあった。</p><p>ラバウルである。</p><p>戦争で死んだ人たちを、とむらう旅だった。父は、その旅に、名前を出していた。三十六年ぶりに、あの島へ行くつもりだったのだ。</p><p class=\"q\">「わたしが、代わりに行く」</p><p>そう言ったのは、末の妹だった。</p><p>八月、妹は、南の島に立った。空は、どこまでも青い。<ruby>椰子<rt>やし</rt></ruby>の葉が鳴っている。海の向こうに、火を噴くという山が見えた。</p><p>子どものころ、父が話してくれた山である。島の人たちと、溶接の材料を採りに行ったという、あの山である。</p><p>妹は、花をそなえた。</p><p class=\"q\">「お父さん、来たよ」</p><p>手を合わせると、風が、ふっとやんだ。</p><p>父は、つらい話をしなかった。火の山の話ばかりしていた。あれは、死んでいった仲間のことを、言えずにいたのかもしれない。</p><p>鉄と鉄を、つなぐ。止まったものを、動かす。父は、一生、そうやって生きた。</p><p>今も、どこかの仕事場で火花が散ると、わたしは足を止める。</p><p>青白い光の向こうに、しゃがんだ背中が見える。</p>"}];
+let NEXT_MSG = '『青い火花』を聞き終えました';
+
+const audio = document.getElementById('audio');
+const list = document.getElementById('list');
+const texts = document.getElementById('texts');
+const playBtn = document.getElementById('play');
+const seek = document.getElementById('seek');
+const timeEl = document.getElementById('time');
+const nowttl = document.getElementById('nowttl');
+const msg = document.getElementById('msg');
+let cur = -1;
+let continuous = true;
+
+
+EPISODES.forEach((ep,i)=>{
+  const li = document.createElement('li');
+  li.innerHTML = `<span class="no">${ep.no}</span><span class="ttl">${ep.title}</span><span class="mark"></span>`;
+  li.onclick = ()=>{ load(i,true); };
+  list.appendChild(li);
+
+  const art = document.createElement('article');
+  art.id = 'ep'+i;
+  art.innerHTML = `<h2><span class="hno">${ep.no}</span><span class="httl">${ep.title}</span></h2>${ep.era?`<div class="era">${ep.era}</div>`:''}<button class="readbtn">▶ この話を聞く</button>${ep.html}`;
+  art.querySelector('.readbtn').onclick = ()=>{ load(i,true); };
+  texts.appendChild(art);
+});
+
+function fmt(t){ if(!isFinite(t)) return '0:00'; const m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+String(s).padStart(2,'0'); }
+
+function mark(){
+  [...list.children].forEach((li,i)=>li.classList.toggle('now',i===cur));
+  [...texts.children].forEach((a,i)=>a.classList.toggle('now',i===cur));
+}
+
+function load(i, autoplay){
+  if(i<0 || i>=EPISODES.length) return;
+  try{audio.volume=1}catch(e){}
+  cur = i;
+  msg.textContent = '';
+  audio.src = EPISODES[i].audio;
+  nowttl.textContent = EPISODES[i].no + '　' + EPISODES[i].title;
+  mark();
+  document.getElementById('ep'+i).scrollIntoView({behavior:'smooth', block:'start'});
+  if(autoplay){ audio.play().catch(()=>{}); }
+}
+
+document.getElementById('playall').onclick = ()=>{ load(0,true); };
+playBtn.onclick = ()=>{
+  if(cur<0){ load(0,true); return; }
+  if(audio.paused) audio.play().catch(()=>{}); else audio.pause();
+};
+document.getElementById('prev').onclick = ()=>{ load(Math.max(0,cur-1),true); };
+document.getElementById('next').onclick = ()=>{ if(cur<EPISODES.length-1) load(cur+1,true); };
+
+audio.addEventListener('play', ()=>{ playBtn.textContent='⏸'; });
+audio.addEventListener('pause', ()=>{ playBtn.textContent='▶'; });
+audio.addEventListener('timeupdate', ()=>{
+  if(audio.duration){ seek.value = audio.currentTime/audio.duration*100; }
+  timeEl.textContent = fmt(audio.currentTime)+' / '+fmt(audio.duration);
+});
+seek.addEventListener('input', ()=>{ if(audio.duration) audio.currentTime = seek.value/100*audio.duration; });
+audio.addEventListener('ended', ()=>{
+  if(SLEEP[sleepIdx]===-1){ resetSleep(); playBtn.textContent='▶'; msg.textContent='おやすみなさい'; return; }
+  if(continuous && cur < EPISODES.length-1){ load(cur+1,true); }
+  else { playBtn.textContent='▶'; nowttl.textContent=NEXT_MSG; }
+});
+audio.addEventListener('error', ()=>{
+  if(cur>=0) msg.textContent = 'この話の音声はまだ入っていません（' + EPISODES[cur].audio + '）';
+});
+
+/* ---- 連続（谷にひびくと同じ） ---- */
+document.getElementById('cont').onclick=function(){
+  continuous=!continuous; this.setAttribute('aria-pressed',continuous);
+  msg.textContent=continuous?'終わったら次の話へ進みます':'一話ずつ止まります';
+};
+
+/* ---- おやすみタイマー（谷にひびくと同じ：押すたびに 15分→20分→30分→この話まで→切） ---- */
+const SLEEP=[0,15,20,30,-1];
+let sleepIdx=0, deadline=null, fading=null;
+const sleepBtn=document.getElementById('sleep');
+function resetSleep(){ sleepIdx=0; deadline=null; showSleep(); }
+function showSleep(){
+  const m=SLEEP[sleepIdx]; sleepBtn.setAttribute('aria-pressed',m!==0);
+  sleepBtn.textContent=m===0?'☾ タイマー':m===-1?'☾ この話まで':'☾ 残り'+fmt(Math.max(0,deadline-Date.now())/1000);
+}
+function checkSleep(){
+  if(!deadline||fading) return;
+  if(Date.now()>=deadline){
+    if(audio.paused){ resetSleep(); return; }
+    let v=1; fading=setInterval(()=>{ v-=0.05; try{audio.volume=Math.max(0,v)}catch(e){}
+      if(v<=0){ clearInterval(fading); fading=null; audio.pause(); try{audio.volume=1}catch(e){} resetSleep(); msg.textContent='おやすみなさい'; } },500);
+  }
+}
+sleepBtn.onclick=()=>{
+  if(fading){ clearInterval(fading); fading=null; try{audio.volume=1}catch(e){} }
+  sleepIdx=(sleepIdx+1)%SLEEP.length; const m=SLEEP[sleepIdx];
+  deadline=m>0?Date.now()+m*60000:null; showSleep();
+  msg.textContent=m===0?'タイマーを切りました':m===-1?'いまの話が終わったら止めます':m+'分後にゆっくり止めます';
+};
+setInterval(()=>{ if(deadline) showSleep(); checkSleep(); },1000);
+
+/* ---- 本棚の目次から開いたとき（#ep1 など）、その話を選んでおく ---- */
+function openFromHash(){ const m=location.hash.match(/^#ep(\d+)$/); if(m && EPISODES[+m[1]]) load(+m[1], false); }
+window.addEventListener('hashchange', openFromHash);
+setTimeout(openFromHash, 200);
+
+/* ---- 文字送り：読み上げの進みぐあいに合わせて、本文を少しずつスクロールする ---- */
+(function(){
+  let userAt=0, lastP=null;
+  ['touchstart','touchmove','wheel','keydown'].forEach(ev=>window.addEventListener(ev,()=>{userAt=Date.now();},{passive:true}));
+  function plen(p){ let n=(p.textContent||'').replace(/\s/g,'').length;
+    p.querySelectorAll('rt').forEach(r=>{ n-=(r.textContent||'').length; }); return Math.max(1,n); }
+  function map(art){
+    if(art._map) return art._map;
+    let tot=0; const ps=[...art.querySelectorAll('p')].map(p=>{const l=plen(p); const o={p,start:tot,len:l}; tot+=l; return o;});
+    return art._map={ps,tot};
+  }
+  function frame(){
+    requestAnimationFrame(frame);
+    if(cur<0 || audio.paused || !audio.duration) return;
+    const art=document.getElementById('ep'+cur); if(!art) return;
+    const m=map(art); if(!m.ps.length) return;
+    const pos=Math.min(.999,audio.currentTime/audio.duration)*m.tot;
+    let it=m.ps[m.ps.length-1];
+    for(const o of m.ps){ if(pos<o.start+o.len){ it=o; break; } }
+    if(lastP!==it.p){ if(lastP) lastP.classList.remove('cur'); it.p.classList.add('cur'); lastP=it.p; }
+    if(Date.now()-userAt<5000) return;          // 指で動かしたあとは、5秒間は自動で送らない
+    const f=(pos-it.start)/it.len;
+    const r=it.p.getBoundingClientRect();
+    const y=window.scrollY + r.top + r.height*f;   // いま読んでいるあたり
+    const want=y - window.innerHeight*0.36;        // 画面の上から3分の1あたりに来るように
+    const d=want-window.scrollY;
+    if(Math.abs(d)>2) window.scrollTo(0, window.scrollY + d*0.06);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
